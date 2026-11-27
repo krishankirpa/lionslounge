@@ -8,6 +8,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Check files
+        run: |
+          ls -la
+          test -f package.json || (echo "ERROR: package.json is missing" && exit 1)
+          test -f capacitor.config.json || (echo "ERROR: capacitor.config.json is missing" && exit 1)
+          test -f www/index.html || (echo "ERROR: www/index.html is missing" && exit 1)
       - uses: actions/setup-node@v4
         with: { node-version: 20 }
       - uses: actions/setup-java@v4
